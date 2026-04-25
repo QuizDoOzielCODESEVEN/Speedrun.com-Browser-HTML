@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Speedrun.com Browser HTML</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Speedrun.com Browser HTML</h1>
+        <nav>
+            <button id="search-games">Search Games</button>
+            <button id="search-users">Search Users</button>
+        </nav>
+    </header>
+    <main>
+        <div id="search-section">
+            <input type="text" id="search-input" placeholder="Enter game or user name">
+            <button id="search-btn">Search</button>
+        </div>
+        <div id="results"></div>
+        <div id="details" style="display: none;">
+            <button id="back-btn">Back to Search</button>
+            <h2 id="details-title"></h2>
+            <div id="details-content"></div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
