@@ -46,4 +46,4 @@ This site uses the Speedrun.com API v1: https://www.speedrun.com/api/v1/
 - © Super Fun Guy Studios
 
 ## UPDATES WARNING
-- I Go To Update the website for website run on API V2 (API V2 DONT EXIST CANCELLED UPDATE)
+- I Go To Update the website for website run on API V2
