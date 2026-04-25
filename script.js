@@ -1,3 +1,4 @@
+const BASE = 'https://www.speedrun.com/api/v1';
 let searchMode = 'games'; // or 'users'
 
 document.getElementById('search-games').addEventListener('click', () => {
@@ -20,9 +21,9 @@ document.getElementById('search-btn').addEventListener('click', async () => {
     try {
         let url;
         if (searchMode === 'games') {
-            url = `https://www.speedrun.com/api/v1/games?name=${encodeURIComponent(query)}`;
+            url = `${BASE}/games?name=${encodeURIComponent(query)}`;
         } else {
-            url = `https://www.speedrun.com/api/v1/users?name=${encodeURIComponent(query)}`;
+            url = `${BASE}/users?name=${encodeURIComponent(query)}`;
         }
 
         const response = await fetch(url);
@@ -30,8 +31,10 @@ document.getElementById('search-btn').addEventListener('click', async () => {
 
         resultsDiv.innerHTML = '';
 
-        if (data.data && data.data.length > 0) {
-            data.data.forEach(item => {
+        const items = data.data;
+
+        if (items && items.length > 0) {
+            items.forEach(item => {
                 const div = document.createElement('div');
                 div.className = 'result-item';
 
@@ -82,13 +85,11 @@ async function showGameDetails(gameId, gameName) {
     document.getElementById('search-section').style.display = 'none';
 
     try {
-        // Fetch game details
-        const gameResponse = await fetch(`https://www.speedrun.com/api/v1/games/${gameId}`);
+        const gameResponse = await fetch(`${BASE}/games/${gameId}`);
         const gameData = await gameResponse.json();
         const game = gameData.data;
 
-        // Fetch categories
-        const catResponse = await fetch(`https://www.speedrun.com/api/v1/games/${gameId}/categories`);
+        const catResponse = await fetch(`${BASE}/games/${gameId}/categories`);
         const catData = await catResponse.json();
         const categories = catData.data.filter(cat => cat.type === 'per-game');
 
@@ -99,10 +100,10 @@ async function showGameDetails(gameId, gameName) {
 
         const mainCategory = categories[0];
 
-        // Fetch leaderboard
-        const lbResponse = await fetch(`https://www.speedrun.com/api/v1/leaderboards/${gameId}/category/${mainCategory.id}`);
+        const lbResponse = await fetch(`${BASE}/leaderboards/${gameId}/category/${mainCategory.id}?embed=players`);
         const lbData = await lbResponse.json();
         const runs = lbData.data.runs;
+        const players = lbData.data.players?.data || [];
 
         let content = `<h3>${game.names.international}</h3>`;
         content += `<p>${game.description || 'No description available.'}</p>`;
@@ -110,8 +111,10 @@ async function showGameDetails(gameId, gameName) {
         content += '<ol>';
 
         runs.slice(0, 10).forEach(run => {
-            const time = run.run.times.primary;
-            const user = run.run.players[0]?.name || 'Unknown';
+            const time = run.run.times.primary_t;
+            const playerId = run.run.players[0]?.id;
+            const player = players.find(p => p.id === playerId);
+            const user = player?.names?.international || run.run.players[0]?.name || 'Unknown';
             content += `<li>${user} - ${formatTime(time)}</li>`;
         });
 
@@ -124,10 +127,11 @@ async function showGameDetails(gameId, gameName) {
 }
 
 function formatTime(seconds) {
+    if (!seconds && seconds !== 0) return 'N/A';
     const h = Math.floor(seconds / 3600);
     const m = Math.floor((seconds % 3600) / 60);
     const s = Math.floor(seconds % 60);
-    const ms = Math.floor((seconds % 1) * 1000);
+    const ms = Math.round((seconds % 1) * 1000);
 
     let timeStr = '';
     if (h > 0) timeStr += `${h}:`;
@@ -147,13 +151,11 @@ async function showUserDetails(userId, userName) {
     document.getElementById('search-section').style.display = 'none';
 
     try {
-        // Fetch user details
-        const userResponse = await fetch(`https://www.speedrun.com/api/v1/users/${userId}`);
+        const userResponse = await fetch(`${BASE}/users/${userId}`);
         const userData = await userResponse.json();
         const user = userData.data;
 
-        // Fetch personal bests
-        const pbResponse = await fetch(`https://www.speedrun.com/api/v1/users/${userId}/personal-bests`);
+        const pbResponse = await fetch(`${BASE}/users/${userId}/personal-bests`);
         const pbData = await pbResponse.json();
         const pbs = pbData.data;
 
