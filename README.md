@@ -22,6 +22,7 @@ A simple HTML website that simulates browsing Speedrun.com, allowing users to se
 
 This site uses the Speedrun.com API v1: https://www.speedrun.com/api/v1/
 
+
 - Games: `/games?name=query`
 - Users: `/users?name=query`
 - Game Details: `/games/{id}`
@@ -43,3 +44,6 @@ This site uses the Speedrun.com API v1: https://www.speedrun.com/api/v1/
 
 ## Copyright
 - © Super Fun Guy Studios
+
+## UPDATES WARNING
+- I Go To Update the website for website run on API V2
